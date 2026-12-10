@@ -4,8 +4,7 @@ import EaseCallUIKit
 import HyphenateChat
 import AgoraRtcKit
 
-public class EasemobFlutterCallkitPlugin: NSObject, FlutterPlugin {
-    private var eventSink: FlutterEventSink?
+public class EasemobFlutterCallkitPlugin: NSObject, FlutterPlugin {    private var eventSink: FlutterEventSink?
 
     public static func register(with registrar: FlutterPluginRegistrar) {
         let methodChannel = FlutterMethodChannel(name: "easemob_flutter_callkit", binaryMessenger: registrar.messenger())
@@ -24,9 +23,10 @@ public class EasemobFlutterCallkitPlugin: NSObject, FlutterPlugin {
                 result(FlutterError(code: "INVALID_ARGUMENT", message: "appKey is required", details: nil))
                 return
             }
-            let autoLogin = args["autoLogin"] as? Bool ?? false
             let options = EMOptions(appkey: appKey)
-            options.isAutoLogin = autoLogin
+            // IM SDK 5.x removed the `isAutoLogin` option, so `autoLogin` is kept for
+            // API compatibility but has no effect anymore.
+            _ = args["autoLogin"] as? Bool
             EMClient.shared().initializeSDK(with: options)
             result(true)
 
@@ -35,10 +35,9 @@ public class EasemobFlutterCallkitPlugin: NSObject, FlutterPlugin {
             config.enableVOIP = true
             config.enablePIPOn1V1VideoScene = true
             if let args = call.arguments as? [String: Any],
-               let configMap = args["config"] as? [String: Any] {
-                if let timeout = configMap["callTimeout"] as? Int {
-                    // CallKitConfig doesn't expose direct timeout setter in public API, keep for Dart layer
-                }
+               let configMap = args["config"] as? [String: Any],
+               let timeout = configMap["callTimeout"] as? Int {
+                config.ringTimeOut = timeout
             }
             CallKitManager.shared.setup(config)
             CallKitManager.shared.profileProvider = self
@@ -61,19 +60,11 @@ public class EasemobFlutterCallkitPlugin: NSObject, FlutterPlugin {
             }
 
         case "loginWithPassword":
-            guard let args = call.arguments as? [String: Any],
-                  let username = args["username"] as? String,
-                  let password = args["password"] as? String else {
-                result(FlutterError(code: "INVALID_ARGUMENT", message: "username and password are required", details: nil))
-                return
-            }
-            EMClient.shared().login(withUsername: username, password: password) { username, error in
-                if let error = error {
-                    result(FlutterError(code: "LOGIN_ERROR", message: error.errorDescription, details: error.code))
-                } else {
-                    result(true)
-                }
-            }
+            result(FlutterError(
+                code: "UNSUPPORTED",
+                message: "IM SDK 5.x no longer supports password login. Use login(username, token) instead.",
+                details: nil
+            ))
 
         case "logout":
             EMClient.shared().logout(true) { error in
@@ -92,7 +83,7 @@ public class EasemobFlutterCallkitPlugin: NSObject, FlutterPlugin {
                 return
             }
             let type: CallType = (callTypeInt == 0) ? .singleAudio : .singleVideo
-            CallKitManager.shared.call(with: userId, type: type)
+            CallKitManager.shared.call(with: userId, type: type, extensionInfo: nil)
             result(true)
 
         case "startGroupCall":
@@ -101,7 +92,7 @@ public class EasemobFlutterCallkitPlugin: NSObject, FlutterPlugin {
                 result(FlutterError(code: "INVALID_ARGUMENT", message: "groupId is required", details: nil))
                 return
             }
-            CallKitManager.shared.groupCall(groupId: groupId)
+            CallKitManager.shared.groupCall(groupId: groupId, extensionInfo: nil)
             result(true)
 
         case "getPlatformVersion":

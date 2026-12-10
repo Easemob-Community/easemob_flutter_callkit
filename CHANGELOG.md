@@ -1,3 +1,10 @@
+## 1.2.0
+
+- iOS: Adopt Swift Package Manager; bundle `EaseCallUIKit 5.1.0` (tag) from `https://github.com/easemob/easemob-callkit-iOS` together with `HyphenateChat 5.0.0`. CocoaPods is no longer supported on iOS — the podspec has been removed.
+- iOS: `initCallKit` now maps `callTimeout` to `CallKitConfig.ringTimeOut`.
+- Breaking (iOS): remove CocoaPods integration. Apps consuming this plugin on iOS must build with Swift Package Manager support (Flutter 3.27+; enable with `flutter config --enable-swift-package-manager`).
+- Note: use `im_flutter_sdk 5.0.0` (pins HyphenateChat 5.0.0). `im_flutter_sdk 5.1.0` pins HyphenateChat 5.1.0, which conflicts with EaseCallUIKit 5.1.0's HyphenateChat 5.0.0 requirement and cannot be resolved by SwiftPM.
+
 ## 1.1.2
 
 - iOS: Add `onReceivedCall` callback event to notify the Flutter layer when an incoming call is received.
