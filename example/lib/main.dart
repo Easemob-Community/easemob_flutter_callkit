@@ -2,7 +2,6 @@
 
 import 'package:flutter/material.dart';
 import 'package:im_flutter_sdk/im_flutter_sdk.dart';
-import 'package:permission_handler/permission_handler.dart';
 import 'package:easemob_flutter_callkit/easemob_flutter_callkit.dart';
 
 void main() {
@@ -70,8 +69,8 @@ class _MyAppState extends State<MyApp> {
       return;
     }
     try {
-      EMOptions options = EMOptions.withAppKey(appKey,autoLogin: false);
-      await EMClient.getInstance.init(options);
+      final options = ChatOptions.withAppKey(appKey);
+      await ChatClient.getInstance.init(options);
       setState(() {
         _status = 'IM initialized: success';
       });
@@ -102,7 +101,7 @@ class _MyAppState extends State<MyApp> {
       return;
     }
     try {
-      await EMClient.getInstance.login(username, token,  true);
+      await ChatClient.getInstance.loginWithToken(username, token);
       setState(() {
         _status = 'Logged in: success';
       });
@@ -224,7 +223,7 @@ class _MyAppState extends State<MyApp> {
               TextField(
                 controller: _pwdController,
                 decoration: const InputDecoration(
-                  labelText: 'Password',
+                  labelText: 'Token',
                 ),
               ),
               const SizedBox(height: 8),

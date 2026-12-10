@@ -5,7 +5,10 @@ export 'easemob_flutter_callkit_platform_interface.dart'
 class EasemobFlutterCallkit {
   /// Initialize the Easemob IM SDK.
   ///
-  /// [appKey] is required. Set [autoLogin] to true to enable automatic login.
+  /// [appKey] is required.
+  ///
+  /// Note: IM SDK 5.x removed the auto-login option. [autoLogin] is kept for
+  /// backward compatibility but is ignored.
   static Future<bool> initIM(String appKey, {bool autoLogin = false}) {
     return EasemobFlutterCallkitPlatform.instance.initIM(appKey, autoLogin: autoLogin);
   }
@@ -23,6 +26,9 @@ class EasemobFlutterCallkit {
   }
 
   /// Login with username and password.
+  ///
+  /// IM SDK 5.x no longer supports password login; this method always fails
+  /// with an `UNSUPPORTED` error. Use [login] with a token instead.
   static Future<bool> loginWithPassword(String username, String password) {
     return EasemobFlutterCallkitPlatform.instance.loginWithPassword(username, password);
   }

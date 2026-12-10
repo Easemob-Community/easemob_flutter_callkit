@@ -52,14 +52,14 @@ class EasemobFlutterCallkitPlugin : FlutterPlugin, MethodCallHandler {
         when (call.method) {
             "initIM" -> {
                 val appKey = call.argument<String>("appKey")
-                val autoLogin = call.argument<Boolean>("autoLogin") ?: false
                 if (appKey == null) {
                     result.error("INVALID_ARGUMENT", "appKey is required", null)
                     return
                 }
                 val options = EMOptions().apply {
                     setAppKey(appKey)
-                    setAutoLogin(autoLogin)
+                    // IM SDK 5.x removed the auto-login option, so `autoLogin` is
+                    // kept for API compatibility but has no effect anymore.
                 }
                 context?.let { ctx ->
                     EMClient.getInstance().init(ctx, options)
@@ -116,20 +116,11 @@ class EasemobFlutterCallkitPlugin : FlutterPlugin, MethodCallHandler {
                 })
             }
             "loginWithPassword" -> {
-                val username = call.argument<String>("username")
-                val password = call.argument<String>("password")
-                if (username == null || password == null) {
-                    result.error("INVALID_ARGUMENT", "username and password are required", null)
-                    return
-                }
-                EMClient.getInstance().login(username, password, object : EMCallBack {
-                    override fun onSuccess() {
-                        result.success(true)
-                    }
-                    override fun onError(code: Int, error: String?) {
-                        result.error("LOGIN_ERROR", error ?: "Unknown error", code)
-                    }
-                })
+                result.error(
+                    "UNSUPPORTED",
+                    "IM SDK 5.x no longer supports password login. Use login(username, token) instead.",
+                    null
+                )
             }
             "logout" -> {
                 EMClient.getInstance().logout(true, object : EMCallBack {

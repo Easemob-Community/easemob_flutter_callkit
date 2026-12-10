@@ -20,6 +20,9 @@ class MockEasemobFlutterCallkitPlatform
   Future<bool> login(String username, String token) async => true;
 
   @override
+  Future<bool> loginWithPassword(String username, String password) async => true;
+
+  @override
   Future<bool> logout() async => true;
 
   @override

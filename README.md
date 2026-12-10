@@ -5,7 +5,7 @@
 
 **环信 Flutter 音视频通话插件**，基于环信 IM SDK 提供 1v1 单人通话和群组多人通话能力。
 
-本插件是对原生 [EaseCallUIKit](https://doc.easemob.com/callkit/ios/integration.html)（iOS）和 [chat-call-kit](https://doc.easemob.com/callkit/android/integration.html)（Android）的 Flutter 封装，提供统一的 Dart API。
+本插件是对原生 [EaseCallUIKit](https://doc.easemob.com/callkit/v5/android/beginner_guide.html)（iOS）和 [chat-call-kit](https://doc.easemob.com/callkit/v5/ios/beginner_guide.html)（Android）的 Flutter 封装，提供统一的 Dart API。
 
 > **前置依赖**：本插件必须配合 [`im_flutter_sdk`](https://pub.dev/packages/im_flutter_sdk) 使用，通话前的 **IM 初始化**、**登录** 等操作均由 `im_flutter_sdk` 完成。
 
@@ -33,9 +33,11 @@
 
 ```yaml
 dependencies:
-  im_flutter_sdk: ^4.19.1
-  easemob_flutter_callkit: ^1.0.0
+  im_flutter_sdk: 5.0.0
+  easemob_flutter_callkit: ^1.2.0
 ```
+
+> **版本说明**：iOS 走 Swift Package Manager 时，`EaseCallUIKit 5.1.0` 固定依赖 `HyphenateChat 5.0.0`，因此请使用 `im_flutter_sdk 5.0.0`（其 SPM 同样固定 `HyphenateChat 5.0.0`）。`im_flutter_sdk 5.1.0` 固定 `HyphenateChat 5.1.0`，与 CallKit 冲突，SwiftPM 无法解析。
 
 然后执行：
 
@@ -45,11 +47,9 @@ flutter pub get
 
 ### iOS 配置
 
-1. **Podfile** 中确保部署目标不低于 `15.0`：
+> **集成方式**：本插件 iOS 端通过 **Swift Package Manager** 集成原生 `EaseCallUIKit 5.1.0`，`Package.swift` 会自动拉取 `HyphenateChat 5.0.0` 与声网 RTC SDK。**不再支持 CocoaPods**（已从 1.2.0 起移除 podspec），请确保项目使用 Flutter 的 SPM 集成方式构建（`flutter config --enable-swift-package-manager`）。
 
-   ```ruby
-   platform :ios, '15.0'
-   ```
+1. **部署目标**不低于 `15.0`（Xcode 项目 `IPHONEOS_DEPLOYMENT_TARGET`）。
 
 2. **权限声明** — 在 `ios/Runner/Info.plist` 中添加以下键值：
 
@@ -67,11 +67,7 @@ flutter pub get
    </array>
    ```
 
-3. 进入 `ios` 目录执行：
-
-   ```bash
-   cd ios && pod install
-   ```
+3. 无需额外步骤，`flutter pub get` / `flutter build ios` 时 Flutter 会自动通过 SPM 解析并集成插件依赖。
 
 ### Android 配置
 

@@ -1,0 +1,41 @@
+{
+  "pins" : [
+    {
+      "identity" : "easemob-callkit-ios",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/easemob/easemob-callkit-iOS.git",
+      "state" : {
+        "revision" : "c4417ffc8822652214220f5613a4360e0915dd15",
+        "version" : "5.1.0"
+      }
+    },
+    {
+      "identity" : "hyphenatechat_ios",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/easemob/HyphenateChat_iOS.git",
+      "state" : {
+        "revision" : "172f3e8a15cdafe7241c565889fe08a151017742",
+        "version" : "5.0.0"
+      }
+    },
+    {
+      "identity" : "shengwanginfra_ios",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/Shengwang-Lab/ShengwangInfra_iOS.git",
+      "state" : {
+        "revision" : "c6da7b1eed60df758e8c194a3db8daff703b0758",
+        "version" : "1.3.16"
+      }
+    },
+    {
+      "identity" : "shengwangrtcengine_ios",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/Shengwang-Lab/ShengwangRtcEngine_iOS.git",
+      "state" : {
+        "revision" : "a2485676aad1ecc2308e8f48a7b0637d4d80cea8",
+        "version" : "4.6.2"
+      }
+    }
+  ],
+  "version" : 2
+}
