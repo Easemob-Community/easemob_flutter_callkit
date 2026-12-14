@@ -5,7 +5,7 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/easemob/easemob-callkit-iOS.git",
       "state" : {
-        "revision" : "c4417ffc8822652214220f5613a4360e0915dd15",
+        "revision" : "01a84c75b0d83da389af413b4a0ce4b0cb27f13d",
         "version" : "5.1.0"
       }
     },
@@ -14,8 +14,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/easemob/HyphenateChat_iOS.git",
       "state" : {
-        "revision" : "172f3e8a15cdafe7241c565889fe08a151017742",
-        "version" : "5.0.0"
+        "revision" : "2aacd520c3890e3b09d949ace6711db41f11931d",
+        "version" : "5.1.0"
       }
     },
     {

@@ -1,3 +1,7 @@
+## 1.2.1
+
+- iOS: Support `im_flutter_sdk ^5.1.0` with `EaseCallUIKit 5.1.0` (upstream manifest now uses `HyphenateChat_iOS` `from: "5.1.0"`), pinning `HyphenateChat_iOS` to `5.1.0` for clean SwiftPM resolution.
+
 ## 1.2.0
 
 - iOS: Adopt Swift Package Manager; bundle `EaseCallUIKit 5.1.0` (tag) from `https://github.com/easemob/easemob-callkit-iOS` together with `HyphenateChat 5.0.0`. CocoaPods is no longer supported on iOS — the podspec has been removed.
