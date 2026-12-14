@@ -33,11 +33,11 @@
 
 ```yaml
 dependencies:
-  im_flutter_sdk: 5.0.0
-  easemob_flutter_callkit: ^1.2.0
+  im_flutter_sdk: ^5.1.0
+  easemob_flutter_callkit: ^1.2.1
 ```
 
-> **版本说明**：iOS 走 Swift Package Manager 时，`EaseCallUIKit 5.1.0` 固定依赖 `HyphenateChat 5.0.0`，因此请使用 `im_flutter_sdk 5.0.0`（其 SPM 同样固定 `HyphenateChat 5.0.0`）。`im_flutter_sdk 5.1.0` 固定 `HyphenateChat 5.1.0`，与 CallKit 冲突，SwiftPM 无法解析。
+> **版本说明**：iOS 走 Swift Package Manager 时，`EaseCallUIKit 5.1.0` 与 `im_flutter_sdk ^5.1.0` 均可解析到 `HyphenateChat 5.1.0`，可正常共存。
 
 然后执行：
 
@@ -47,7 +47,7 @@ flutter pub get
 
 ### iOS 配置
 
-> **集成方式**：本插件 iOS 端通过 **Swift Package Manager** 集成原生 `EaseCallUIKit 5.1.0`，`Package.swift` 会自动拉取 `HyphenateChat 5.0.0` 与声网 RTC SDK。**不再支持 CocoaPods**（已从 1.2.0 起移除 podspec），请确保项目使用 Flutter 的 SPM 集成方式构建（`flutter config --enable-swift-package-manager`）。
+> **集成方式**：本插件 iOS 端通过 **Swift Package Manager** 集成原生 `EaseCallUIKit 5.1.0`，`Package.swift` 会自动拉取 `HyphenateChat 5.1.0` 与声网 RTC SDK。**不再支持 CocoaPods**（已从 1.2.0 起移除 podspec），请确保项目使用 Flutter 的 SPM 集成方式构建（`flutter config --enable-swift-package-manager`）。
 
 1. **部署目标**不低于 `15.0`（Xcode 项目 `IPHONEOS_DEPLOYMENT_TARGET`）。
 
